@@ -23,12 +23,12 @@ def run_diagnosis(symptom: str, topology_note: str, show_command_outputs: str) -
     formatted_prompt = base_prompt.replace("{symptom}", str(symptom))
     formatted_prompt = formatted_prompt.replace("{topology_note}", str(topology_note))
     formatted_prompt = formatted_prompt.replace("{show_command_outputs}", str(show_command_outputs))
-
+    
     # 3. Call Groq API
     try:
         chat_completion = client.chat.completions.create(
             messages=[{"role": "user", "content": formatted_prompt}],
-            model="openai/gpt-oss-120b",  # <-- CHANGE MODEL HERE ONCE, APPLIES EVERYWHERE
+            model="qwen/qwen3.8-27b",  
             response_format={"type": "json_object"},
             temperature=0.1
         )

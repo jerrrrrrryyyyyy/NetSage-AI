@@ -1,0 +1,20 @@
+case_id,symptom,topology_note,show_command_output,expected_fault,osi_layer,issue_type,severity,ai_root_cause,ai_confidence,ai_evidence,ai_next_command,ai_fix_steps,human_decision,human_correction,verification_status
+LIVE-1,gwrgwr,Live User Input,dfverve,cdsefw,Unknown,OTHER,Unknown,Insufficient evidence to determine exact fault; missing valid symptom description and valid show command outputs,Low,No direct evidence found,show ip interface brief,Cannot provide fix steps without further diagnostic evidence,On Review,cdsefw,CORRECTED
+LIVE-2,A client receives no usable IPv4 address from DHCP,Live User Input," Pool VLAN10 :
+ Utilization mark: 0/100
+ Subnet size: 0
+ Current hosts: 0
+ Network: 192.168.20.0/24
+ Mask: 255.255.255.0
+ Domain name: cisco.com
+ Default router: 192.168.20.1
+",,Unknown,VLAN_ASSIGNMENT,Unknown,"The DHCP pool 'VLAN10' is configured with a subnet size of 0, meaning no IP addresses are available for lease, despite having a defined network range.",High,Subnet size: 0,,"1. Enter global configuration mode.
+2. Enter DHCP pool configuration mode for VLAN10: 'ip dhcp pool VLAN10'
+3. Define the network and mask explicitly to populate the pool: 'network 192.168.20.0 255.255.255.0'
+4. (Optional) Define the default gateway: 'default-router 192.168.20.1'
+5. Exit configuration mode and verify with 'show ip dhcp pool VLAN10'.",Accepted,,VERIFIED
+LIVE-3,A remote network is unreachable although local connectivity works,Live User Input,"Router# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     192.168.10.1     YES manual up                    up
+GigabitEthernet0/1     unassigned      YES unset  administratively down down
+",needs correction,Unknown,OTHER,Unknown,Insufficient evidence to determine exact fault; missing routing table and interface configuration details for the remote link.,Low,GigabitEthernet0/1     unassigned      YES unset  administratively down down,show ip route,Cannot provide fix steps without further diagnostic evidence,Rejected,needs correction,CORRECTED

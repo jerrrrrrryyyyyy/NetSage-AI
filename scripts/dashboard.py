@@ -121,8 +121,8 @@ def load_data():
     try:
         live_df = pd.read_csv("data/ai_results.csv", engine="python", on_bad_lines="skip")
         df = pd.concat([df, live_df], ignore_index=True)
-    except FileNotFoundError:
-        pass        
+    except (FileNotFoundError, pd.errors.EmptyDataError):
+        pass 
     return df
 
 df = load_data()
@@ -308,8 +308,14 @@ with tab1:
         final_reason = st.text_area("Correction/Reason:", placeholder="Why did you change it?")
         
         if st.button("⤓  Save to Database (CSV)", use_container_width=True):
+            # Safely count rows, defaulting to 1 if file is missing OR completely empty
+            try:
+                next_id = len(pd.read_csv('data/ai_results.csv')) + 1
+            except (FileNotFoundError, pd.errors.EmptyDataError):
+                next_id = 1
+                
             new_row = {
-                'case_id': f"LIVE-{len(pd.read_csv('data/ai_results.csv')) + 1 if os.path.exists('data/ai_results.csv') else 1}",
+                'case_id': f"LIVE-{next_id}",
                 'symptom': st.session_state.live_symptom,
                 'topology_note': "Live User Input",
                 'show_command_output': st.session_state.live_output,
